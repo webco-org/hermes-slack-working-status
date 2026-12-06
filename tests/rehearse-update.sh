@@ -1,18 +1,21 @@
 #!/usr/bin/env bash
 # OFFLINE simulation: source exports swap; same external plugin and custom home.
 set -euo pipefail
-[[ $# == 3 ]] || { printf 'Usage: %s CORE_CHECKOUT EXISTING_PYTHON OWNED_SCRATCH\n' "$0" >&2; exit 2; }
+if [[ $# -lt 3 || $# -gt 5 ]]; then
+  printf 'Usage: %s CORE_CHECKOUT EXISTING_PYTHON OWNED_SCRATCH [OLD_REF] [NEW_REF]\n' "$0" >&2
+  exit 2
+fi
 core=$(realpath -e "$1")
 python=$(realpath -s -e "$2")
 scratch=$(realpath -e "$3")
+old=${4:-53c4361cffaf9964d4f76278e49cf36175dbaf7c}
+new=${5:-a9994c56650480a17dd16d448819010c86a986d9}
 [[ -f "$core/hermes_cli/plugins.py" && -x "$python" ]]
 [[ -d "$scratch" && -O "$scratch" && "$scratch" != /tmp && "$scratch" != /var/tmp ]]
 here=$(cd -- "$(dirname -- "$0")" && pwd -P)
 fixture=$(mktemp -d "$scratch/slack-status-replacement.XXXXXXXX")
 mkdir "$fixture/home" "$fixture/custom-state" "$fixture/core" "$fixture/next-core"
 printf 'OFFLINE replacement rehearsal only. Fixture: %s\n' "$fixture"
-old=53c4361cffaf9964d4f76278e49cf36175dbaf7c
-new=30cd82e62d700a24fded01580e7ce019dca160be
 for revision in "$old" "$new"; do
   [[ -z $(git -C "$core" ls-tree -r --name-only "$revision" -- .env auth.json) ]]
   git -C "$core" archive --format=tar "$revision" -o "$fixture/$revision.tar"

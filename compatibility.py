@@ -16,7 +16,8 @@ def check_source_contract():
     contract = json.loads(Path(__file__).with_name("core-contract.json").read_text())
     for relative, expected in contract["sha256"].items():
         path = root / relative
-        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+        allowed = (expected,) if isinstance(expected, str) else tuple(expected)
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() not in allowed:
             raise IncompatibleCore("unreviewed or missing core contract: " + relative)
     return root
 

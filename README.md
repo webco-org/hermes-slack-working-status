@@ -1,6 +1,6 @@
 # Hermes Slack working status
 
-Version **0.1.0** · MIT · external compatibility plugin.
+Version **0.1.1** · MIT · external compatibility plugin.
 
 A small external Hermes plugin that keeps the bundled Slack transport and changes
 only its thread-status payload boundary. Hermes core stays unmodified.
@@ -113,6 +113,8 @@ bash tests/verify-offline.sh <HERMES_CHECKOUT> <EXISTING_PYTHON> <OWNED_SCRATCH>
   30cd82e62d700a24fded01580e7ce019dca160be
 bash tests/verify-offline.sh <HERMES_CHECKOUT> <EXISTING_PYTHON> <OWNED_SCRATCH> \
   53c4361cffaf9964d4f76278e49cf36175dbaf7c
+bash tests/verify-offline.sh <HERMES_CHECKOUT> <EXISTING_PYTHON> <OWNED_SCRATCH> \
+  a9994c56650480a17dd16d448819010c86a986d9
 bash tests/rehearse-update.sh <HERMES_CHECKOUT> <EXISTING_PYTHON> <OWNED_SCRATCH>
 ```
 

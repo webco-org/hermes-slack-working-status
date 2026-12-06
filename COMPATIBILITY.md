@@ -2,10 +2,19 @@
 
 ## Reviewed source contracts
 
-Version 0.1.0 is tested against real Hermes source exports:
+Version 0.1.1 is tested against real Hermes source exports:
 
 - `30cd82e62d700a24fded01580e7ce019dca160be`
 - `53c4361cffaf9964d4f76278e49cf36175dbaf7c`
+- `a9994c56650480a17dd16d448819010c86a986d9`
+
+Between `53c4361cffaf` and `a9994c566504`, only two pinned files changed:
+`plugins/platforms/slack/adapter.py` (ruff `F402`/`LOG014` lint cleanups;
+`_set_thread_status` and the status transport contract are unchanged) and
+`hermes_cli/plugins_context.py` (added `cron_agent_scheduling_allowed` and
+`webhook_delivery_platforms`). `core-contract.json` records the reviewed SHA-256
+entries for each file so previously tested revisions and `a9994c566504` are all
+admitted while unreviewed drift still refuses.
 
 These adjacent commits differ in gateway loop handling; the selected Slack,
 registration and base-adapter contracts are identical. The replacement rehearsal
