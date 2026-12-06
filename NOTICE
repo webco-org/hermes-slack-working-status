@@ -1,0 +1,9 @@
+This plugin extends Hermes Agent's bundled Slack adapter and adapts its
+status transport/error-handling conventions. Hermes Agent is Copyright
+(c) 2025 Nous Research, licensed under MIT:
+https://github.com/NousResearch/hermes-agent
+
+The upstream copyright and MIT permission notice are preserved in LICENSE.
+The bundled Slack transport is imported from the user's Hermes installation,
+not vendored here. This is an independent compatibility plugin, not a Nous
+Research or Slack endorsement. Tests use synthetic identifiers and responses.

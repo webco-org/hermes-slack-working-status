@@ -1,0 +1,18 @@
+{
+  "tested_revisions": [
+    "30cd82e62d700a24fded01580e7ce019dca160be",
+    "53c4361cffaf9964d4f76278e49cf36175dbaf7c"
+  ],
+  "sha256": {
+    "plugins/platforms/slack/adapter.py": "f31663f34c483601df9f19ed6a117fe9fc4507905483206f7a6ef46e7c2eee72",
+    "plugins/platforms/slack/adapter_hint.py": "588941be7cfca1565b446978e894aa427b0653efb678c3c61fd61eaef2995f44",
+    "plugins/platforms/slack/send_targets.py": "144cf1f7a98f89e63c80c9b9c1ef8db17561c108def6513fac0c6d88243448ef",
+    "plugins/platforms/slack/dashboard_card.py": "3fe1c94b544993d9ee5555517d0a5d025519139568f25e020a3bcadc43fc00a7",
+    "plugins/platforms/slack/gateway_env.py": "ade63ccb08bcd5461e027d881c277a0562a14f159407a5d3234139eac4ad2f4e",
+    "gateway/platform_registry.py": "73eb5e8f8575bc5a187e2059d208ec01f5d2a6aeea0325ddaa0c43055d81772c",
+    "hermes_cli/plugins_context.py": "782a5233cf401945068286cb5e5639f6b47f80d5458c3fe2a533fdfd028d4958",
+    "hermes_cli/plugins_loader.py": "7aad0c0caa6a55f788f38156692aced34e49a23e51b3a1988118896a263f6c24",
+    "hermes_cli/plugins_ledger.py": "8410106c6851deaf5aa593c1716f2a6acc61c0491cfebca3abec9170a9c58ea7",
+    "gateway/platforms/base.py": "3332b367ea002477a6a99ffb6d29ba921f70d552466f1dd8d180b1c7df3676b5"
+  }
+}

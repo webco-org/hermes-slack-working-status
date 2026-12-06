@@ -1,0 +1,11 @@
+name: hermes-slack-working-status
+label: Slack working status
+kind: platform
+version: 0.1.0
+manifest_version: 2
+api_version: 1
+description: Compatibility-checked Slack status payload repair using the bundled transport.
+license: MIT
+requires_hermes: ">=0.23.6"
+python_dependencies: []
+tags: [slack, gateway, compatibility]

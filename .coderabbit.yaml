@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://docs.coderabbit.ai/schema/schema.v2.json
+language: en-US
+inheritance: false
+reviews:
+  profile: chill
+  auto_review:
+    enabled: true
+    auto_incremental_review: true
+    auto_pause_after_reviewed_commits: 0
+    drafts: true
+  auto_approvals:
+    enabled: false
+  finishing_touches:
+    unit_tests:
+      enabled: false
+    simplify:
+      enabled: false
+    autofix:
+      enabled: false
+    fix_ci:
+      enabled: false
+    resolve_merge_conflict:
+      enabled: false
+    custom: []
+  post_merge_actions: []
+  path_instructions:
+    - path: "**/*"
+      instructions: >-
+        Prioritize reproducible correctness and security findings with exact code
+        evidence, affected behavior and a minimal repair. Distinguish demonstrated
+        defects from hypotheses and optional style suggestions. Apply SOLID
+        pragmatically: keep this small single-boundary plugin cohesive, preserve
+        inherited transport behavior, and avoid speculative frameworks or new
+        dependencies. Preserve strict core-contract pins, profile isolation,
+        bounded not_authorized fallback, private-import warnings and normal human
+        approvals. Do not propose automatic fixes, merges or deployments.
+    - path: "tests/**"
+      instructions: >-
+        Preserve all 38 native offline tests and the source-replacement rehearsal.
+        Mock external I/O and fail on unexpected network/service access; never use
+        live credentials or profiles. Keep pure unit tests separate from native
+        integration tests: the current offline.py fixtures perform real Hermes
+        discovery/registration, so mocked transport responses do not make them a
+        pure-unit suite or live Slack evidence. Focused selectors are not the full
+        gate. Five minutes is a nonblocking whole-gate ideal; request measurement
+        and an optimization follow-up when exceeded, never a release veto or
+        weakened coverage to meet it.
